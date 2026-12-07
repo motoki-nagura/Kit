@@ -656,6 +656,12 @@ tag = ["python", "matplotlib", "colorbar"]
 output = ""
 
 [[snippets]]
+description = "Matplotlib - Color bar - ticks"
+command = """"cbar.set_ticks(ticks, labels=labels)""
+tag = ["python", "matplotlib", "colorbar", "tick"]
+output = ""
+
+[[snippets]]
 description = "Matplotlib - Contour Lines"
 command = """CS = ax.contour(data, colors='k', negative_linestyles='dotted')
 axs[0].clabel(CS,CS.levels, inline=True, fontsize=10)"""
