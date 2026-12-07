@@ -762,7 +762,7 @@ output = ""
 
 [[snippets]]
 description = "Matplotlib - Show ticks on both sides"
-command = """ax.tick_params(right=True,top=True,which='both')"""
+command = """ax.tick_params(axis="x",right=True,left=True,which='both')"""
 tag = ["python", "matplotlib", "ticks", "both"]
 output = ""
 
@@ -1535,7 +1535,7 @@ command = '''\usepackage{nicematrix}
      k  &      0 & \cdots &      0 & \cdots &      0 & \cdots &      0 \\
         & \vdots &        & \vdots &        & \vdots &        & \vdots \\
         &      0 & \cdots &      0 & \cdots &      0 & \cdots &      0
-  \end{pNiceMatrix}  
+  \end{pNiceMatrix}
 \end{align}'''
 tag = ["latex", "nice", "matrix", "indices"]
 output = ""
@@ -1559,3 +1559,27 @@ command = '''\usepackage{subfiles}    #  in MAIN.tex
 '''
 tag = ["latex", "subfiles", "include"]
 output = ""
+
+[[snippets]]
+description = "LaTeX - hyperref"
+command = '''\usepackage[hidelinks]{hyperref}
+\usepackage{titlesec}               %   paragraphs are like subsections
+\setcounter{secnumdepth}{4}         %       Add section numbers
+\setcounter{tocdepth}{4}            %       Add to the table of contents
+\titleformat{\paragraph}[block]     %       Put a line break after the heading
+  {\normalfont\normalsize\bfseries}{\theparagraph}{1em}{}'''
+tag = ["latex", "hyperref", "link"]
+output = ""
+
+[[snippets]]
+description = "LaTeX - hyperref - Avoid error"
+command = '''\subsection{\texorpdfstring{${\bm F}_{01}$}{F01}}'''
+tag = ["latex", "hyperref", "link", "error"]
+output = ""
+
+[[snippets]]
+description = "Neovim - Replace tab with space"
+command = ''':%s/\t/        /g'''
+tag = ["neovim", "nvim", "replace", "tab", "space"]
+output = ""
+

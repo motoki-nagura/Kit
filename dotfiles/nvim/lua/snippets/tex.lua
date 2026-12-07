@@ -233,6 +233,34 @@ return {
   })
   ),
 
+  s({ trig = "sup", name = "supremum", wordTrig = false },
+  fmta("\\sup_{<>}<>", {
+    i(1),
+    i(0),
+  })
+  ),
+
+  s({ trig = "inf", name = "infimum", wordTrig = false },
+  fmta("\\inf_{<>}<>", {
+    i(1),
+    i(0),
+  })
+  ),
+
+  s({ trig = "max", name = "maximum", wordTrig = false },
+  fmta("\\max_{<>}<>", {
+    i(1),
+    i(0),
+  })
+  ),
+
+  s({ trig = "min", name = "minimum", wordTrig = false },
+  fmta("\\min_{<>}<>", {
+    i(1),
+    i(0),
+  })
+  ),
+
   -- ========================
   -- Vector operations
   -- ========================
@@ -322,20 +350,23 @@ return {
   -- ========================
   -- Other symbols
   -- ========================
-  s({ trig = "to",      name = "to",                       wordTrig = false }, { t("\\to ") }),
-  s({ trig = "pm",      name = "plus minus",               wordTrig = false }, { t("\\pm ") }),
-  s({ trig = "rarw",    name = "right arrow",              wordTrig = false }, { t("\\rightarrow ") }),
-  s({ trig = "cdot",    name = "cdot",                     wordTrig = false }, { t("\\cdot ") }),
-  s({ trig = "cdots",   name = "cdots",                    wordTrig = false }, { t("\\cdots ") }),
-  s({ trig = "ldots",   name = "ldots",                    wordTrig = false }, { t("\\ldots ") }),
-  s({ trig = "vdots",   name = "vdots",                    wordTrig = false }, { t("\\vdots ") }),
-  s({ trig = "neq",     name = "not equal to",             wordTrig = false }, { t("\\neq ") }),
-  s({ trig = "ge",      name = "greater than or equal to", wordTrig = false }, { t("\\ge ") }),
-  s({ trig = "ge",      name = "greater than or equal to", wordTrig = false }, { t("\\ge ") }),
-  s({ trig = "le",      name = "less than or equal to",    wordTrig = false }, { t("\\le ") }),
-  s({ trig = "times",   name = "times",                    wordTrig = false }, { t("\\times ") }),
-  s({ trig = "infty",   name = "infinity",                 wordTrig = false }, { t("\\infty ") }),
-  s({ trig = "because", name = "because",                  wordTrig = false }, { t("\\because ") }),
+  s({ trig = "to",         name = "to",                       wordTrig = false }, { t("\\to ") }),
+  s({ trig = "pm",         name = "plus minus",               wordTrig = false }, { t("\\pm ") }),
+  s({ trig = "rightarrow", name = "right arrow",              wordTrig = false }, { t("\\rightarrow ") }),
+  s({ trig = "cdot",       name = "cdot",                     wordTrig = false }, { t("\\cdot ") }),
+  s({ trig = "cdots",      name = "cdots",                    wordTrig = false }, { t("\\cdots ") }),
+  s({ trig = "ldots",      name = "ldots",                    wordTrig = false }, { t("\\ldots ") }),
+  s({ trig = "vdots",      name = "vdots",                    wordTrig = false }, { t("\\vdots ") }),
+  s({ trig = "neq",        name = "not equal to",             wordTrig = false }, { t("\\neq ") }),
+  s({ trig = "ge",         name = "greater than or equal to", wordTrig = false }, { t("\\ge ") }),
+  s({ trig = "ge",         name = "greater than or equal to", wordTrig = false }, { t("\\ge ") }),
+  s({ trig = "le",         name = "less than or equal to",    wordTrig = false }, { t("\\le ") }),
+  s({ trig = "gg",         name = "far greater than",         wordTrig = false }, { t("\\gg ") }),
+  s({ trig = "ll",         name = "far less than",            wordTrig = false }, { t("\\ll ") }),
+  s({ trig = "times",      name = "times",                    wordTrig = false }, { t("\\times ") }),
+  s({ trig = "infty",      name = "infinity",                 wordTrig = false }, { t("\\infty ") }),
+  s({ trig = "because",    name = "because",                  wordTrig = false }, { t("\\because ") }),
+  s({ trig = "sim",        name = "similar",                  wordTrig = false }, { t("\\sim ") }),
 
   s({ trig = "sum", name = "sum", wordTrig = false },
     fmt([[
@@ -367,21 +398,34 @@ return {
   })
   ),
 
+  s(
+  { trig = "xrightarrow", name = "\\xrightarrow{}", wordTrig = false },
+  fmta("\\xrightarrow{<>}<>", {
+    i(1),
+    i(0),
+  })
+  ),
+
   -- ========================
   -- Misc
   -- ========================
-  s({ trig = "quad",     name = "quad",           wordTrig = false }, { t("\\quad ") }),
-  s({ trig = ";qq",      name = "qquad",          wordTrig = false }, { t("\\qquad ") }),
-  s({ trig = "nonumber", name = "no number",      wordTrig = false }, { t("\\nonumber ") }),
-  s({ trig = "noindent", name = "no indent",      wordTrig = false }, { t("\\noindent ") }),
-  s({ trig = ";dsp",     name = "displaystyle",   wordTrig = false }, { t("\\displaystyle ") }),
-  s({ trig = "prime",    name = "prime",          wordTrig = false }, { t("\\prime ") }),
-  s({ trig = "circ",     name = "circ",           wordTrig = false }, { t("\\circ ") }),
-  s({ trig = "textbf",   name = "text bold",      wordTrig = false }, fmt("\\textbf{{{}}}{}", { i(1), i(0) }) ),
-  s({ trig = "vspace",   name = "vspace",         wordTrig = false }, fmt("\\vspace{{{}}}{}", { i(1), i(0) }) ),
-  s({ trig = "hspace",   name = "hspace",         wordTrig = false }, fmt("\\hspace{{{}}}{}", { i(1), i(0) }) ),
-  s({ trig = ";{",       name = "escaped braces", wordTrig = false }, fmt("\\{{{}\\}}", { i(1) })),
-  s({ trig = "cancel",   name = "cancel",         wordTrig = false }, fmt("\\cancel{{{}}}{}", { i(1), i(0) }) ),
+  s({ trig = "quad",       name = "quad",           wordTrig = false }, { t("\\quad ") }),
+  s({ trig = ";qq",        name = "qquad",          wordTrig = false }, { t("\\qquad ") }),
+  s({ trig = "nonumber",   name = "no number",      wordTrig = false }, { t("\\nonumber ") }),
+  s({ trig = "noindent",   name = "no indent",      wordTrig = false }, { t("\\noindent ") }),
+  s({ trig = ";dsp",       name = "displaystyle",   wordTrig = false }, { t("\\displaystyle ") }),
+  s({ trig = "prime",      name = "prime",          wordTrig = false }, { t("\\prime ") }),
+  s({ trig = "circ",       name = "circ",           wordTrig = false }, { t("\\circ ") }),
+  s({ trig = "textbf",     name = "text bold",      wordTrig = false }, fmt("\\textbf{{{}}}{}", { i(1), i(0) }) ),
+  s({ trig = "textit",     name = "text italic",    wordTrig = false }, fmt("\\textit{{{}}}{}", { i(1), i(0) }) ),
+  s({ trig = "vspace",     name = "vspace",         wordTrig = false }, fmt("\\vspace{{{}}}{}", { i(1), i(0) }) ),
+  s({ trig = "hspace",     name = "hspace",         wordTrig = false }, fmt("\\hspace{{{}}}{}", { i(1), i(0) }) ),
+  s({ trig = ";{",         name = "escaped braces", wordTrig = false }, fmt("\\{{{}\\}}", { i(1) })),
+  s({ trig = "cancel",     name = "cancel",         wordTrig = false }, fmt("\\cancel{{{}}}{}", { i(1), i(0) }) ),
+  s({ trig = "forall",     name = "forall",         wordTrig = false }, { t("\\forall ") }),
+  s({ trig = "exists",     name = "exists",         wordTrig = false }, { t("\\exists ") }),
+  s({ trig = "varnothing", name = "varnothing",     wordTrig = false }, { t("\\varnothing ") }),
+  s({ trig = "ell",        name = "ell",            wordTrig = false }, { t("\\ell") }),
 
   -- ========================
   -- Non LaTeX symbols
