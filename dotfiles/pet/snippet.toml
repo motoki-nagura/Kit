@@ -510,10 +510,11 @@ tag = ["python", "matplotlib", "import"]
 output = ""
 
 [[snippets]]
-description = "Matplotlib - Change global font type"
-command = """plt.rcParams['font.family'] = \"FreeSerif\"
- #     call it before  plt.subplots"""
-tag = ["python", "matplotlib", "global", "font"]
+description = "Matplotlib - Generate panels"
+command = """fig, axes = plt.subplots(nrows=2, ncols=3, figsize=(8,8))
+subplots = axes.flatten()     #   row major
+#subplots = axes.T.flatten()   #   column major"""
+tag = ["python", "matplotlib", "panel", "create", "generate"]
 output = ""
 
 [[snippets]]
@@ -657,7 +658,7 @@ output = ""
 
 [[snippets]]
 description = "Matplotlib - Color bar - ticks"
-command = """"cbar.set_ticks(ticks, labels=labels)""
+command = """"cbar.set_ticks(ticks, labels=labels)"""
 tag = ["python", "matplotlib", "colorbar", "tick"]
 output = ""
 
@@ -675,6 +676,12 @@ command = """cs0 = ax.imshow(var, cmap='jet', vmin=0., vmax=1., \\
                 aspect='auto')
 #   var = var[{lev},{lon}]"""
 tag = ["python", "matplotlib", "imshow", "pixel"]
+output = ""
+
+[[snippets]]
+description = "Matplotlib - line plot"
+command = """ax.plot(x,y, 'k-', lw=1.0)"""
+tag = ["python", "matplotlib", "line", "plot"]
 output = ""
 
 [[snippets]]
@@ -1470,7 +1477,13 @@ description = "LaTeX - Environments"
 command = '''\documentclass[]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,mathrsfs,amssymb,empheq,bm,pdfpages,cancel}
-\newcommand{\pt}{\partial}'''
+\newcommand{\pt}{\partial}
+\begin{document}
+\title{TITLE"}
+\author{}
+\maketitle
+\end{document}
+'''
 ta = ["latex", "header", "documentclass", "usepackage"]
 output = ""
 
