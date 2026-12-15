@@ -713,6 +713,7 @@ output = ""
 [[snippets]]
 description = "Matplotlib - Create a rectangle: (x, y), width, height"
 command = """import matplotlib.patches as patches
+rect = patches.Rectangle(
     (1, 2),        # bottom-left corner
     3,             # width
     4,             # height
@@ -1479,7 +1480,7 @@ command = '''\documentclass[]{article}
 \usepackage{amsmath,mathrsfs,amssymb,empheq,bm,pdfpages,cancel}
 \newcommand{\pt}{\partial}
 \begin{document}
-\title{TITLE"}
+\title{TITLE}
 \author{}
 \maketitle
 \end{document}

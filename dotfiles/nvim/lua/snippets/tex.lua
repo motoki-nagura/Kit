@@ -425,7 +425,7 @@ return {
   s({ trig = "forall",     name = "forall",         wordTrig = false }, { t("\\forall ") }),
   s({ trig = "exists",     name = "exists",         wordTrig = false }, { t("\\exists ") }),
   s({ trig = "varnothing", name = "varnothing",     wordTrig = false }, { t("\\varnothing ") }),
-  s({ trig = "ell",        name = "ell",            wordTrig = false }, { t("\\ell") }),
+  s({ trig = "el",         name = "ell",            wordTrig = false }, { t("\\ell") }),
   s({ trig = "Re",         name = "real part",      wordTrig = false }, { t("\\Re") }),
   s({ trig = "Im",         name = "imaginary part", wordTrig = false }, { t("\\Im") }),
 
@@ -448,5 +448,9 @@ return {
 
   s({ trig = "Cref", name = "Cref", wordTrig = false },
       fmt("\\Cref{{{}}}{}", { i(1), i(0) })
+        ),
+
+  s({ trig = "norm", name = "norm", wordTrig = false },
+      fmt("\\norm{{{}}}{}", { i(1), i(0) })
         ),
 }
