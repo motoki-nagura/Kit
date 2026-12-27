@@ -261,6 +261,13 @@ return {
   })
   ),
 
+  s({ trig = "substack", name = "substack", wordTrig = false },
+  fmta("\\substack{<>}<>", {
+    i(1),
+    i(0),
+  })
+  ),
+
   -- ========================
   -- Vector operations
   -- ========================
@@ -361,8 +368,8 @@ return {
   s({ trig = "ge",         name = "greater than or equal to", wordTrig = false }, { t("\\ge ") }),
   s({ trig = "ge",         name = "greater than or equal to", wordTrig = false }, { t("\\ge ") }),
   s({ trig = "le",         name = "less than or equal to",    wordTrig = false }, { t("\\le ") }),
-  s({ trig = "gg",         name = "far greater than",         wordTrig = false }, { t("\\gg ") }),
-  s({ trig = "ll",         name = "far less than",            wordTrig = false }, { t("\\ll ") }),
+  s({ trig = ";gg",        name = "far greater than",         wordTrig = false }, { t("\\gg ") }),
+  s({ trig = ";ll",        name = "far less than",            wordTrig = false }, { t("\\ll ") }),
   s({ trig = "times",      name = "times",                    wordTrig = false }, { t("\\times ") }),
   s({ trig = "infty",      name = "infinity",                 wordTrig = false }, { t("\\infty ") }),
   s({ trig = "because",    name = "because",                  wordTrig = false }, { t("\\because ") }),
@@ -425,9 +432,10 @@ return {
   s({ trig = "forall",     name = "forall",         wordTrig = false }, { t("\\forall ") }),
   s({ trig = "exists",     name = "exists",         wordTrig = false }, { t("\\exists ") }),
   s({ trig = "varnothing", name = "varnothing",     wordTrig = false }, { t("\\varnothing ") }),
-  s({ trig = "el",         name = "ell",            wordTrig = false }, { t("\\ell") }),
+  s({ trig = ";ell",       name = "ell",            wordTrig = false }, { t("\\ell") }),
   s({ trig = "Re",         name = "real part",      wordTrig = false }, { t("\\Re") }),
   s({ trig = "Im",         name = "imaginary part", wordTrig = false }, { t("\\Im") }),
+  s({ trig = "therefore",  name = "therefore",      wordTrig = false }, { t("\\therefore") }),
 
   -- ========================
   -- Non LaTeX symbols

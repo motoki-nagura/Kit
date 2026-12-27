@@ -1598,6 +1598,42 @@ tag = ["latex", "hyperref", "link", "error"]
 output = ""
 
 [[snippets]]
+description = "LaTeX - biber - references.bib"
+command = '''
+% To update references, run "biber main"
+%      \textcite{shilov1977}
+%      \parencite{shilov1977}
+%      \citeauthor{shilov1977} \citeyear{shilov1977}
+%
+% Add the following to main.tex:
+%   \usepackage[
+%     backend=biber,
+%     style=apa
+%   ]{biblatex}
+%   \addbibresource{\subfix{./2015_Hall/references.bib}}
+%
+% Add "\printbibliography" to main.tex
+
+@article{raupp2008,
+         author = {C. F. M. Raupp and  P. L. {Silva Dias} and  E. G. Tabak and  P. Milewski},
+         title = {Resonant wave interactions in the equatorial waveguide},
+         journal = {J. Atmos. Sci.},
+         year = {2008},
+         volume = 65,
+         pages = {3398--3418}, 
+         doi = {10.1175/2008JAS2387.1}}
+
+@BOOK{shilov1977,
+        author = {G. E. Shilov},
+        year = 1977,
+        title = {Linear Algebra},
+        publisher = {Dover Publications},
+        pages = 381}
+'''
+tag = ["latex", "biber", "references"]
+output = ""
+
+[[snippets]]
 description = "Neovim - Replace tab with space"
 command = ''':%s/\t/        /g'''
 tag = ["neovim", "nvim", "replace", "tab", "space"]

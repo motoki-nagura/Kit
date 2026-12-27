@@ -32,6 +32,11 @@ Semisimple
 infimum
 supremum
 
+functional
+functionals
+Functional
+Functionals
+
 Fortran
 pytest
 
